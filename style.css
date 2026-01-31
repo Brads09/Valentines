@@ -1,0 +1,380 @@
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #ffffff;
+	font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	color: #000000;
+	overflow-x: hidden;
+	position: relative;
+}
+
+body::before {
+content: '❤️ 💕 ❤️';
+position: absolute;
+font-size: 8rem;
+opacity: 0.1;
+top: -50px;
+left: -50px;
+animation: float-hearts 8s ease-in-out infinite;
+}
+
+@keyframes float-hearts {
+0%, 100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+
+.card {
+background: linear-gradient(135deg, rgba(255, 23, 68, 0.15) 0%, rgba(255, 105, 180, 0.15) 100%);
+padding: 3rem 2.5rem;
+border-radius: 32px;
+max-width: 550px;
+text-align: center;
+backdrop-filter: blur(20px);
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 0 60px rgba(255, 20, 147, 0.2);
+border: 2px solid rgba(255, 105, 180, 0.4);
+transition: all 0.3s ease;
+position: relative;
+}
+
+.card:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 40px rgba(255, 20, 147, 0.25);
+}
+
+.card h1 {
+	font-family: 'Great Vibes', cursive;
+	font-size: 3rem;
+	margin: 0 0 0.6rem 0;
+	color: #ff1e5a;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+	letter-spacing: 0.5px;
+}
+
+section h2 {
+	font-family: 'Poppins', sans-serif;
+	font-weight: 600;
+	color: #333;
+}
+
+section p, .hint {
+	font-family: 'Poppins', sans-serif;
+	color: #222;
+}
+
+/* Use Playfair for these nicer headings */
+.love-letter h2,
+.gallery h2 {
+	font-family: 'Playfair Display', serif;
+	font-weight: 700;
+	font-size: 1.45rem;
+	color: #b71c46;
+	margin-bottom: 0.6rem;
+}
+
+/* Love-letter paragraph styling */
+.love-letter p {
+	font-family: 'Poppins', sans-serif;
+	font-weight: 400;
+	color: #333;
+	font-size: 1rem;
+}
+
+/* Buttons use Nunito for a rounded, sweet look */
+button,
+.gallery-btn,
+.sound-control button {
+	font-family: 'Nunito', sans-serif;
+	font-weight: 700;
+}
+
+
+section {
+ margin-bottom: 2rem;
+ animation: fadeIn 0.8s ease-in;
+}
+
+section h2 {
+ font-size: 1.4rem;
+ margin-bottom: 1rem;
+ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+section p {
+ line-height: 1.6;
+ font-size: 1rem;
+ opacity: 0.95;
+}
+
+.love-letter {
+ background: rgba(255, 255, 255, 0.08);
+ padding: 1.5rem;
+ border-radius: 20px;
+ border-left: 4px solid #ff1744;
+ border: 2px solid rgba(255, 20, 147, 0.2);
+}
+
+
+.gallery img {
+width: 100%;
+height: auto;
+object-fit: cover;
+border-radius: 16px;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+transition: all 0.3s ease;
+cursor: pointer;
+}
+
+.gallery img:hover {
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.gallery-container {
+position: relative;
+max-width: 100%;
+margin: 0 auto;
+touch-action: pan-y;
+padding: 0 10px;
+}
+
+#main-gallery-img {
+	display: block;
+	width: 100%;
+	height: 400px;
+	object-fit: contain;
+	border-radius: 16px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+	background-color: rgba(0, 0, 0, 0.03); /* Optional: adds subtle background to the empty space */
+}
+
+/* Animation helper classes for slide transitions */
+.slide-out-left { transform: translateX(-100%); opacity: 0; }
+.slide-out-right { transform: translateX(100%); opacity: 0; }
+.slide-in-left { transform: translateX(-100%); opacity: 0; }
+.slide-in-right { transform: translateX(100%); opacity: 0; }
+.slide-to-center { transform: translateX(0); opacity: 1; }
+/* Generic center state (works for slide and fade) */
+.center { transform: translateX(0) scale(1); opacity: 1; }
+
+/* Fade/zoom animations */
+.fade-out { transform: scale(0.92); opacity: 0; }
+.fade-in { transform: scale(1.06); opacity: 0; }
+.fade-to-center { transform: translateX(0) scale(1); opacity: 1; }
+
+.gallery-nav {
+position: absolute;
+top: 50%;
+width: 100%;
+display: flex;
+justify-content: space-between;
+transform: translateY(-50%);
+pointer-events: none;
+}
+
+.gallery-btn {
+pointer-events: all;
+background: rgba(255, 255, 255, 0.8);
+border: none;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+font-size: 1.2rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.2s ease;
+margin: 0 10px;
+}
+
+.gallery-btn:hover {
+background: rgba(255, 255, 255, 0.95);
+transform: scale(1.1);
+}
+
+.gallery-btn:active {
+transform: scale(0.95);
+}
+
+.gallery-counter {
+text-align: center;
+font-size: 0.9rem;
+margin-top: 10px;
+opacity: 0.8;
+}
+
+
+.swipe {
+display: flex;
+overflow-x: auto;
+scroll-snap-type: x mandatory;
+-webkit-overflow-scrolling: touch;
+}
+
+
+.swipe img {
+scroll-snap-align: center;
+}
+
+
+.hint {
+font-size: 0.85rem;
+opacity: 0.8;
+margin-top: 6px;
+font-style: italic;
+}
+
+.proposal {
+background: rgba(255, 255, 255, 0.08);
+padding: 2rem;
+border-radius: 24px;
+margin-top: 2rem;
+border: 1px solid rgba(255, 255, 255, 0.15);
+position: relative;
+}
+
+.proposal-gif {
+margin-bottom: 1.5rem;
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+}
+
+.proposal-gif img {
+width: 300px;
+height: 300px;
+object-fit: cover;
+border-radius: 24px;
+box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Sound control in top-right of card */
+.sound-control {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: flex;
+	gap: 8px;
+}
+
+.sound-control button {
+	background: rgba(255,255,255,0.95);
+	color: #ff1744;
+	border: none;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	font-weight: 700;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sound-control button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.15); }
+
+.sound-control button:active { transform: translateY(0); }
+
+#no-btn {
+position: absolute;
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+
+.lightbox {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.9);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 999;
+}
+
+
+.lightbox img {
+max-width: 90vw;
+max-height: 90vh;
+border-radius: 16px;
+}
+
+
+
+
+button {
+background: linear-gradient(135deg, #ff1744 0%, #ff5252 100%);
+border: none;
+padding: 0.9rem 1.8rem;
+border-radius: 999px;
+color: white;
+font-size: 1rem;
+cursor: pointer;
+margin: 8px;
+font-weight: 600;
+box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
+transition: all 0.2s ease;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+button:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 18px rgba(255, 23, 68, 0.5);
+}
+
+button:active {
+transform: translateY(0);
+}
+
+.pop {
+animation: popBounce 0.2s ease;
+}
+
+@keyframes popBounce {
+0% { transform: scale(1); }
+50% { transform: scale(1.1); }
+100% { transform: scale(1); }
+}
+
+#proposal-box {
+	margin-top: 1rem;
+	padding: 0.9rem 1.2rem 1.2rem 1.2rem; /* slightly less top padding */
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: 16px;
+	animation: slideUp 0.4s ease;
+	text-align: center;
+}
+
+.buttons-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	margin-top: 0.5rem; /* bring buttons closer to the text */
+}
+
+.buttons-container #no-btn {
+position: relative;
+}
+
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden { display: none; }

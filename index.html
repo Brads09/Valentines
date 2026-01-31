@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para sa Baby ko</title>
+<link rel="stylesheet" href="style.css" />
+	<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Nunito:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<audio id="bg-music" src="Coldplay_-_Sparks_(mp3.pm).mp3" loop></audio>
+<audio id="yes-sound" src="C:\\Users\\Brady Nile A. Gaon\\OneDrive\\Desktop\\JASMIN\\yes-sound.mp4"></audio>
+<audio id="no-sound" src="C:\\Users\\Brady Nile A. Gaon\\OneDrive\\Desktop\\JASMIN\\bleh-bleh-blehhhhhh.mp3"></audio>
+
+
+<div class="card">
+<h1>Happy Valentine's Day Babyyy</h1>
+<div class="sound-control" aria-label="Background music controls">
+	<button id="sound-toggle" aria-pressed="false" title="Play / Pause">▶</button>
+	<button id="sound-restart" title="Restart">⟳</button>
+</div>
+
+
+<section class="love-letter">
+<h2> Message ko para sa imo</h2>
+<p>
+I just wanna say iloveyousomuch at buti nalang at nag first move ka sakin noon😏😏 and
+this is just a small reminder of how much you mean to me.
+You still make my heart skip a beat (corny langs HAHAHA). Happy Valentine's babyy koo!!
+</p>
+</section>
+
+
+
+
+<section class="gallery">
+<h2>Pretty Babyyy</h2>
+<div class="gallery-container" id="gallery-container">
+<img id="main-gallery-img" src="pic1.jpg" />
+<div class="gallery-nav">
+<button class="gallery-btn prev-btn" onclick="previousGalleryImage()">❮</button>
+<button class="gallery-btn next-btn" onclick="nextGalleryImage()">❯</button>
+</div>
+<p class="gallery-counter"><span id="current-image">1</span> / <span id="total-images">9</span></p>
+</div>
+<!-- Hidden gallery images for navigation -->
+<div id="gallery" style="display: none;">
+<img src="pic1.jpg" />
+<img src="pic2.jpg" />
+<img src="pic3.jpg" />
+<img src="pic4.jpg" />
+<img src="pic5.jpg" />
+<img src="pic6.jpg" />
+<img src="pic7.jpg" />
+<img src="pic8.jpg" />
+<img src="pic9.jpg" />
+<img src="pic10.jpg" />
+<img src="pic11.jpg" />
+<img src="pic12.jpg" />
+<img src="pic13.jpg" />
+</div>
+</section>
+
+
+<section class="proposal">
+<div class="proposal-gif">
+<!-- GIF will change dynamically -->
+<img id="proposal-gif-img" src="cat-tongue.gif" alt="Proposal GIF" />
+</div>
+
+<button onclick="revealProposal()">Pindot mo hehe</button>
+<div id="proposal-box" class="hidden">
+<p>Paisahin mo nga ako pleaseee?🥹🥹🥹</p>
+<div class="buttons-container">
+<button onclick="yesAnswer()">OO😘</button>
+<button id="no-btn" onclick="noAnswer()">AYAW🤬</button>
+</div>
+</div>
+</section>
+</div>
+
+
+<script src="script.js"></script>
+<div id="lightbox" class="lightbox hidden">
+<img id="lightbox-img" />
+</div>
+
+
+</body>
+</html>
